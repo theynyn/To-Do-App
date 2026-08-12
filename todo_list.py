@@ -4,6 +4,24 @@ task_lists_added = []
 
 comp_list_added = []
 
+active_tasks = False
+
+with open("C:\\Users\\nihal\\Desktop\\tasks.txt", "r") as file:
+    for line in file:
+        line = line.strip()
+
+        if line == "Active Tasks:":
+            active_tasks = True
+            continue
+
+        if line == "Completed Tasks:":
+            active_tasks = False
+            continue
+
+        if active_tasks and line:
+            task = line.split("-", 1)[1].strip()
+            task_lists_added.append(task)
+
 
 def add_task_func():
     task_list = input("Enter the task you would like to add: ").title()
